@@ -1,0 +1,6 @@
+{
+  "name": "Hazar.Job",
+  "description": "تطبيق هَزار للتوظيف - منصة التوظيف الذكية في اليمن بمطابقة مهارات بالذكاء الاصطناعي ونظام تحقق معتمد.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

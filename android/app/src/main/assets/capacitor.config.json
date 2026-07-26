@@ -1,0 +1,8 @@
+{
+	"appId": "com.hazar.job",
+	"appName": "Hazar.Job",
+	"webDir": "dist",
+	"server": {
+		"androidScheme": "https"
+	}
+}

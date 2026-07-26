@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "CandidateProfile": {
+      "title": "CandidateProfile",
+      "description": "بيانات الملف الشخصي والسيرة الذاتية للباحث عن عمل المتزامنة سحابياً",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "الاسم الكامل للباحث"
+        },
+        "title": {
+          "type": "string",
+          "description": "المسمى الوظيفي المعلن ككفاءة"
+        },
+        "city": {
+          "type": "string",
+          "description": "المدينة السكنية الحالية باليمن"
+        },
+        "phone": {
+          "type": "string",
+          "description": "رقم هاتف الاتصال المباشر"
+        },
+        "email": {
+          "type": "string",
+          "description": "البريد الإلكتروني الأساسي"
+        },
+        "bio": {
+          "type": "string",
+          "description": "نبذة تعريفية مهنية مختصرة"
+        },
+        "skills": {
+          "type": "array",
+          "description": "قائمة المهارات الفنية المكتسبة"
+        },
+        "experience": {
+          "type": "string",
+          "description": "تفاصيل المسيرة والخبرات المهنية السابقة"
+        },
+        "certificates": {
+          "type": "array",
+          "description": "الشهادات والدورات التدريبية المضافة والموثقة"
+        }
+      },
+      "required": [
+        "name",
+        "title",
+        "city",
+        "email"
+      ]
+    },
+    "CompanyInfo": {
+      "title": "CompanyInfo",
+      "description": "بيانات ومستندات السلاح التجاري للشركة أو المؤسسة اليمنية المتزامنة سحابياً",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "اسم الشركة أو المؤسسة"
+        },
+        "sector": {
+          "type": "string",
+          "description": "القطاع المهني والتجاري للشركة"
+        },
+        "commercialRegister": {
+          "type": "string",
+          "description": "رقم السجل التجاري اليمني المعتمد"
+        },
+        "city": {
+          "type": "string",
+          "description": "مقر الإدارة الرئيسي في اليمن"
+        },
+        "description": {
+          "type": "string",
+          "description": "نبذة مختصرة عن نشاط وأهداف الشركة"
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": [
+            "UNVERIFIED",
+            "PENDING",
+            "VERIFIED",
+            "NEEDS_CHECK",
+            "REJECTED"
+          ],
+          "description": "حالة توثيق السجل التجاري من قبل النظام"
+        },
+        "verificationFeedback": {
+          "type": "string",
+          "description": "تقرير فحص السجل التجاري والتحقق الذكي"
+        }
+      },
+      "required": [
+        "name",
+        "sector",
+        "commercialRegister",
+        "city"
+      ]
+    }
+  },
+  "firestore": {
+    "/candidates/{candidateId}": {
+      "schema": "CandidateProfile",
+      "description": "ملفات الباحثين عن عمل الشخصية المربوطة والمحدثة بالذكاء الاصطناعي"
+    },
+    "/companies/{companyId}": {
+      "schema": "CompanyInfo",
+      "description": "الملفات التعريفية وحالات توثيق السجلات التجارية للشركات اليمنية صاحبة العمل"
+    }
+  }
+}

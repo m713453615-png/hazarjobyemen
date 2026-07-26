@@ -1,0 +1,90 @@
+{
+  "short_name": "هازار للتوظيف",
+  "name": "Hazar.Job - منصة التوظيف والشهادات المعتمدة في اليمن",
+  "description": "المنصة اليمنية الرائدة الذكية للتوظيف، تصفية الوظائف الوهمية، والتحقق الحقيقي من الشهادات الأكاديمية والمهنية بتكامل الذكاء الاصطناعي وجوجل درايف.",
+  "lang": "ar-YE",
+  "dir": "rtl",
+  "categories": ["business", "social", "productivity"],
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/128/3135/3135768.png",
+      "type": "image/png",
+      "sizes": "128x128",
+      "purpose": "any"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/144/3135/3135768.png",
+      "type": "image/png",
+      "sizes": "144x144",
+      "purpose": "any"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/152/3135/3135768.png",
+      "type": "image/png",
+      "sizes": "152x152",
+      "purpose": "any"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/192/3135/3135768.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/256/3135/3135768.png",
+      "type": "image/png",
+      "sizes": "256x256",
+      "purpose": "any"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/384/3843/3843454.png",
+      "type": "image/png",
+      "sizes": "384x384",
+      "purpose": "any"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135768.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#0b1528",
+  "theme_color": "#D4AF37",
+  "display": "standalone",
+  "orientation": "portrait",
+  "prefer_related_applications": false,
+  "screenshots": [
+    {
+      "src": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1280&h=720&auto=format&fit=crop",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "لوحة تحكم الباحثين عن عمل ومطابقة الوظائف في اليمن"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=720&h=1280&auto=format&fit=crop",
+      "sizes": "720x1280",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "لوحة تفاعلية لإدارة طلبات التوظيف بالذكاء الاصطناعي"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "البحث عن وظائف",
+      "short_name": "الوظائف الشاغرة",
+      "description": "تصفح والتقديم على أحدث الفرص الوظيفية في اليمن",
+      "url": "/?tab=jobs",
+      "icons": [{ "src": "https://cdn-icons-png.flaticon.com/128/3135/3135768.png", "sizes": "128x128" }]
+    },
+    {
+      "name": "الملف المهني للباحث",
+      "short_name": "ملفي الذكي",
+      "description": "رفع السيرة الذاتية وفحص مهاراتك الذكية",
+      "url": "/?tab=profile",
+      "icons": [{ "src": "https://cdn-icons-png.flaticon.com/128/3135/3135768.png", "sizes": "128x128" }]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Hazar.Job</string>
+    <string name="title_activity_main">Hazar.Job</string>
+    <string name="package_name">com.hazar.job</string>
+    <string name="custom_url_scheme">com.hazar.job</string>
+</resources>

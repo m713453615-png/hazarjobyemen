@@ -1,0 +1,70 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions for auth check and dynamic size boundaries
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Strict validation blueprint for CandidateProfile to block update-gaps and poisoning
+    function isValidCandidate(data) {
+      return data.keys().hasAll(['name', 'title', 'city', 'phone', 'email', 'bio', 'skills', 'experience', 'certificates'])
+        && data.keys().size() == 9
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 150
+        && data.title is string && data.title.size() <= 150
+        && data.city is string && data.city.size() <= 150
+        && data.phone is string && data.phone.size() <= 50
+        && data.email is string && data.email.size() <= 150
+        && data.bio is string && data.bio.size() <= 5000
+        && data.experience is string && data.experience.size() <= 15000
+        && data.skills is list && data.skills.size() <= 100
+        && data.certificates is list && data.certificates.size() <= 100;
+    }
+
+    // Strict validation blueprint for CompanyInfo to block update-gaps and poisoning
+    function isValidCompany(data) {
+      return data.keys().hasAll(['name', 'sector', 'commercialRegister', 'city', 'description', 'verificationStatus'])
+        && (data.keys().size() == 6 || (data.keys().size() == 7 && data.keys().hasAll(['verificationFeedback'])))
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 150
+        && data.sector is string && data.sector.size() <= 150
+        && data.commercialRegister is string && data.commercialRegister.size() <= 100
+        && data.city is string && data.city.size() <= 150
+        && data.description is string && data.description.size() <= 5000
+        && data.verificationStatus is string && data.verificationStatus.size() <= 50;
+    }
+
+    // Match rules for the candidates collection
+    match /candidates/{candidateId} {
+      allow get: if isOwner(candidateId);
+      allow create: if isOwner(candidateId) && isValidCandidate(incoming());
+      allow update: if isOwner(candidateId) && isValidCandidate(incoming());
+      allow delete: if isOwner(candidateId);
+    }
+
+    // Match rules for the companies collection
+    match /companies/{companyId} {
+      allow get: if isOwner(companyId);
+      allow create: if isOwner(companyId) && isValidCompany(incoming());
+      allow update: if isOwner(companyId) && isValidCompany(incoming());
+      allow delete: if isOwner(companyId);
+    }
+  }
+}

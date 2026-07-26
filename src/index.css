@@ -1,0 +1,906 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Tajawal:wght@300;400;500;700;900&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Default light mode variables */
+  --bg-app: #f1f5f9;         /* bright background */
+  --bg-card: #ffffff;        /* card surface */
+  --bg-surface-alt: #e2e8f0;  /* inputs panels background */
+  
+  --text-main: #000000;      /* pure black text in light mode */
+  --text-primary: #000000;   /* pure black text in light mode */
+  --text-secondary: #1e293b; /* slate-800 text */
+  --text-muted: #475569;     /* slate-600 text */
+  
+  --border-color: #cbd5e1;   /* slate-300 border */
+  --border-main: #cbd5e1;
+  --border-dark: #b8c2cc;
+  --border-borderdark: #cbd5e1;
+  
+  --brand-header: #1e3a8a;   /* Yemeni deep blue corporate header in light mode */
+  --brand-header-text: #ffffff;
+  
+  --gold: #f97316;           /* Amber-600 */
+  --gold-hover: #ea580c;
+  --vgreen: #15803d;         /* Green-700 */
+  --vgreen-hover: #16a34a;
+  
+  --color-gold: #f97316;
+  --color-gold-hover: #ea580c;
+  --color-vgreen: #15803d;
+  --color-vgreen-hover: #16a34a;
+  --color-deepdark: #f1f5f9;
+  --color-carddark: #ffffff;
+  --color-borderdark: #cbd5e1;
+
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Explicit class-based dark mode & media feature query dark mode */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --bg-app: #080d1a;         /* Deep high-end dark background */
+    --bg-card: #0f172a;        /* Card level dark slate background */
+    --bg-surface-alt: #131c31;  /* Darker accent slate for cards */
+    
+    --text-main: #ffffff;      /* pure white light text */
+    --text-primary: #ffffff;   /* pure white light text */
+    --text-secondary: #cbd5e1; /* slate-300 */
+    --text-muted: #94a3b8;     /* slate-400 */
+    
+    --border-color: #1e293b;   /* slate-800 border */
+    --border-main: #1e293b;
+    --border-dark: #1e293b;
+    --border-borderdark: #1e293b;
+    
+    --brand-header: #080d1a; 
+    --brand-header-text: #f8fafc;
+    
+    --gold: #fb923c;           /* bright gold under dark theme */
+    --gold-hover: #f97316;
+    --vgreen: #10b981;         /* glowing mint green in dark theme */
+    --vgreen-hover: #059669;
+    
+    --color-gold: #fb923c;
+    --color-gold-hover: #f97316;
+    --color-vgreen: #10b981;
+    --color-vgreen-hover: #059669;
+    --color-deepdark: #080d1a;
+    --color-carddark: #0f172a;
+    --color-borderdark: #1e293b;
+
+    --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+  }
+}
+
+html.dark {
+  --bg-app: #080d1a;
+  --bg-card: #0f172a;
+  --bg-surface-alt: #131c31;
+  
+  --text-main: #ffffff;
+  --text-primary: #ffffff;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  
+  --border-color: #1e293b;
+  --border-main: #1e293b;
+  --border-dark: #1e293b;
+  --border-borderdark: #1e293b;
+  
+  --brand-header: #080d1a;
+  --brand-header-text: #f8fafc;
+  
+  --gold: #fb923c;
+  --gold-hover: #f97316;
+  --vgreen: #10b981;
+  --vgreen-hover: #059669;
+  
+  --color-gold: #fb923c;
+  --color-gold-hover: #f97316;
+  --color-vgreen: #10b981;
+  --color-vgreen-hover: #059669;
+  --color-deepdark: #080d1a;
+  --color-carddark: #0f172a;
+  --color-borderdark: #1e293b;
+
+  --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+}
+
+html.light {
+  --bg-app: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-surface-alt: #e2e8f0;
+  
+  --text-main: #000000;
+  --text-primary: #000000;
+  --text-secondary: #1e293b;
+  --text-muted: #475569;
+  
+  --border-color: #cbd5e1;
+  --border-main: #cbd5e1;
+  --border-dark: #b8c2cc;
+  --border-borderdark: #cbd5e1;
+  
+  --brand-header: #1e3a8a;
+  --brand-header-text: #ffffff;
+  
+  --gold: #f97316;
+  --gold-hover: #ea580c;
+  --vgreen: #15803d;
+  --vgreen-hover: #16a34a;
+  
+  --color-gold: #f97316;
+  --color-gold-hover: #ea580c;
+  --color-vgreen: #15803d;
+  --color-vgreen-hover: #16a34a;
+  --color-deepdark: #f1f5f9;
+  --color-carddark: #ffffff;
+  --color-borderdark: #cbd5e1;
+
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+}
+
+@theme {
+  --font-sans: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+  --font-display: 'Cairo', sans-serif;
+  
+  --color-gold: var(--gold);
+  --color-gold-hover: var(--gold-hover);
+  --color-vgreen: var(--vgreen);
+  --color-vgreen-hover: var(--vgreen-hover);
+  --color-aqua: #0284C7;
+  --color-aqua-hover: #0369A1;
+
+  --color-deepdark: var(--bg-app);
+  --color-carddark: var(--bg-card);
+  --color-borderdark: var(--border-color);
+
+  /* Mapping layout tokens */
+  --color-bg-app: var(--bg-app);
+  --color-bg-card: var(--bg-card);
+  --color-bg-surface-alt: var(--bg-surface-alt);
+  
+  --color-text-main: var(--text-main);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  
+  --color-border-main: var(--border-color);
+  
+  --color-header-bg: var(--brand-header);
+  --color-header-text: var(--brand-header-text);
+  
+  /* Retain previous standard mapping support to bypass hardcoded slate metrics */
+  --color-slate-100: var(--text-primary);
+  --color-slate-200: var(--text-secondary);
+  --color-slate-300: var(--text-secondary);
+  --color-slate-400: var(--text-muted);
+  --color-slate-500: var(--text-muted);
+  --color-slate-800: var(--bg-surface-alt);
+  --color-slate-900: var(--border-color);
+  --color-slate-950: var(--bg-app);
+}
+
+/* 
+  FORCE COMPREHENSIVE DYNAMIC DESIGN RULES (USING !important)
+  TO COMPLETELY ELIMINATE STATIC CONTRAST MISMATCHES (BLACK-ON-BLACK / WHITE-ON-WHITE)
+*/
+
+/* Core layout elements fallback */
+body {
+  font-family: var(--font-sans) !important;
+  background-color: var(--bg-app) !important;
+  color: var(--text-primary) !important;
+  overflow-x: hidden;
+  direction: rtl; 
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Force standard hardcoded white or extremely light backgrounds to resolve to matching card skins */
+.bg-white,
+.bg-white\/10,
+.bg-\[\#FFFFFF\],
+.bg-\[\#ffffff\],
+.bg-slate-50,
+.bg-zinc-50,
+.bg-slate-100,
+.bg-zinc-100,
+.bg-amber-50,
+.bg-rose-50,
+.bg-emerald-50,
+.bg-teal-50 {
+  background-color: var(--bg-card) !important;
+}
+
+/* Force dark overlay backdrops and dense boxes to follow the primary layout background */
+.bg-slate-950,
+.bg-zinc-950,
+.bg-\[\#121824\] {
+  background-color: var(--bg-app) !important;
+}
+
+/* 
+  PRESERVE SIGNATURE DARK SPACE BACKGROUNDS ("الاحتفاظ بنفس الخلفية")
+  AND SOLIDIFY ABSOLUTE CONTRAST WITH CRISP WHITE FONTS ("جعل الخط ابيض")
+*/
+.bg-\[\#0a0d14\],
+.bg-\[\#0a0c10\],
+.bg-\[\#0c1017\],
+.bg-\[\#05070a\],
+.bg-\[\#020306\],
+.bg-\[\#06080d\],
+.bg-\[\#04060a\]\/60,
+.bg-\[\#0a0d14\]\/60,
+.bg-\[\#0a0d14\]\/70,
+.bg-\[\#0a0d14\]\/40 {
+  background-color: #080d1a !important; /* Elegant signature deep dark space background preserved in both light/dark modes */
+  border-color: rgba(251, 146, 60, 0.25) !important; /* Subtle golden border accent */
+}
+
+/* 
+  =========================================
+  DARK MODE & DARK BACKGROUND CONTRAST RULES (WHITE TEXT)
+  =========================================
+*/
+
+/* Force all text inside dark background elements to be pure white */
+.bg-\[\#0a0d14\] *,
+.bg-\[\#0a0c10\] *,
+.bg-\[\#0c1017\] *,
+.bg-\[\#05070a\] *,
+.bg-\[\#020306\] *,
+.bg-\[\#06080d\] *,
+.bg-\[\#04060a\]\/60 *,
+.bg-\[\#0a0d14\]\/60 *,
+.bg-\[\#0a0d14\]\/70 *,
+.bg-\[\#0a0d14\]\/40 *,
+[id^="application-card-"] *,
+[id^="quick-apply-modal-"] *,
+[id^="job-notifications-modal-"] * {
+  color: #ffffff !important;
+}
+
+/* Icons inside dark elements must be white/light */
+.bg-\[\#0a0d14\] svg, .bg-\[\#0a0d14\] svg *,
+.bg-\[\#0a0c10\] svg, .bg-\[\#0a0c10\] svg *,
+.bg-\[\#0c1017\] svg, .bg-\[\#0c1017\] svg *,
+.bg-\[\#05070a\] svg, .bg-\[\#05070a\] svg *,
+.bg-\[\#020306\] svg, .bg-\[\#020306\] svg *,
+.bg-\[\#06080d\] svg, .bg-\[\#06080d\] svg * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* When Dark Mode is active, ensure absolute readability with pure white text inside all jobs interface components and options */
+html.dark,
+html.dark body,
+html.dark #jobs-tab-layout,
+html.dark #jobs-tab-layout *,
+html.dark #jobs-posts-wrapper,
+html.dark #jobs-posts-wrapper *,
+html.dark [id^="job-post-"],
+html.dark [id^="job-post-"] *,
+html.dark [id^="application-card-"],
+html.dark [id^="application-card-"] *,
+html.dark [id^="quick-apply-modal-"],
+html.dark [id^="quick-apply-modal-"] *,
+html.dark [id^="job-notifications-modal-"],
+html.dark [id^="job-notifications-modal-"] *,
+html.dark select option,
+html.dark input,
+html.dark textarea,
+html.dark select {
+  color: #ffffff !important;
+}
+
+html.dark #jobs-tab-layout svg,
+html.dark #jobs-tab-layout svg *,
+html.dark [id^="job-post-"] svg,
+html.dark [id^="job-post-"] svg * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Override dark hover effects that would make hovered text unreadable in dark mode */
+html.dark .group:hover .group-hover\:text-amber-950,
+html.dark .group:hover * {
+  color: #ffffff !important;
+}
+
+
+/* 
+  =========================================
+  LIGHT MODE & WHITE BACKGROUND CONTRAST RULES (BLACK TEXT)
+  =========================================
+*/
+
+/* Force all text inside white/light background elements in light mode to be pure black */
+html.light,
+html.light body,
+html.light .bg-white,
+html.light .bg-white *,
+html.light [id^="job-post-"],
+html.light [id^="job-post-"] *,
+html.light [id^="application-card-"],
+html.light [id^="application-card-"] *,
+html.light .bg-slate-50,
+html.light .bg-slate-50 *,
+html.light .bg-zinc-50,
+html.light .bg-zinc-50 *,
+html.light .bg-slate-100,
+html.light .bg-slate-100 *,
+html.light .bg-zinc-100,
+html.light .bg-zinc-100 *,
+html.light .bg-amber-50,
+html.light .bg-amber-50 *,
+html.light .bg-rose-50,
+html.light .bg-rose-50 *,
+html.light .bg-emerald-50,
+html.light .bg-emerald-50 *,
+html.light .bg-teal-50,
+html.light .bg-teal-50 *,
+html.light input,
+html.light select,
+html.light textarea,
+html.light select option {
+  color: #000000 !important;
+}
+
+/* Ensure font/icons use black stroke inside light cards, unless they are custom-colored action items */
+html.light svg:not(.text-gold):not(.text-vgreen):not(.text-orange-500):not(.text-[#25D366]):not(.text-[#0088cc]):not(.text-[#1877F2]),
+html.light svg:not(.text-gold):not(.text-vgreen):not(.text-orange-500):not(.text-[#25D366]):not(.text-[#0088cc]):not(.text-[#1877F2]) * {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+/* Maintain proper coloring for active badges and state buttons */
+html.light .bg-gold,
+html.light .bg-gold *,
+html.light .text-gold {
+  color: #000000 !important; /* Gold buttons or badges use black text */
+}
+
+html.light .bg-vgreen,
+html.light .bg-vgreen *,
+html.light .text-vgreen {
+  color: #ffffff !important; /* Green action buttons use white text for readability */
+}
+
+html.light .bg-rose-500,
+html.light .bg-rose-500 *,
+html.light .text-rose-500 {
+  color: #ffffff !important;
+}
+
+html.light .bg-blue-600,
+html.light .bg-blue-600 *,
+html.light .text-blue-600 {
+  color: #ffffff !important;
+}
+
+/* Form Fields: Inputs, Textareas, and Dropdown selects must follow unified theme design variables */
+input, select, textarea {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+input::placeholder, textarea::placeholder {
+  color: var(--text-muted) !important;
+}
+
+/* Ensure texts are fully dynamic. No hardcoded black text, no white text on bright cards */
+.text-black,
+.text-slate-800,
+.text-slate-900,
+.text-slate-950,
+.text-zinc-950,
+.text-zinc-900,
+.text-\[\#000000\],
+.text-\[\#020306\] {
+  color: var(--text-primary) !important;
+}
+
+.text-slate-600,
+.text-slate-700,
+.text-zinc-700,
+.text-slate-500,
+.text-zinc-650 {
+  color: var(--text-secondary) !important;
+}
+
+.text-slate-400,
+.text-gray-400,
+.text-gray-450,
+.text-slate-450,
+.text-gray-500 {
+  color: var(--text-muted) !important;
+}
+
+/* Make sure borders match theme boundaries safely */
+.border,
+.border-2,
+.border-slate-200,
+.border-slate-300,
+.border-slate-350,
+.border-slate-250,
+.border-borderdark,
+.border-borderdark\/50,
+.border-borderdark\/60,
+.border-borderdark\/70,
+.border-\[\#1e293b\],
+.border-\[\#1e293b\]\/40,
+.border-\[\#1e293b\]\/50,
+.border-\[\#1e293b\]\/70,
+.border-\[\#1e293b\]\/80 {
+  border-color: var(--border-color) !important;
+}
+
+/* Header dynamic values styling */
+header {
+  background-color: var(--brand-header) !important;
+  color: var(--brand-header-text) !important;
+}
+
+/* High contrast custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Matching/shimmer loading indicators */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, var(--bg-app) 25%, var(--border-color) 50%, var(--bg-app) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes custom-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(251, 146, 60, 0.6);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px 8px rgba(251, 146, 60, 0.35);
+  }
+}
+
+.animate-btn-pulse {
+  animation: custom-pulse 2s infinite ease-in-out;
+}
+
+/* 
+  =========================================
+  REQ: DOCUMENT CHECK & VERIFICATION REPORT ACCORDION
+  - Pure black font/icons in Dark Mode (.dark / html.dark)
+  - Pure white font/icons in Light Mode (.light / html.light)
+  =========================================
+*/
+
+/* --- Dark Mode (Font color: Black) --- */
+html.dark .doc-report-box,
+html.dark .doc-report-box *,
+html.dark .doc-report-header,
+html.dark .doc-report-header *,
+html.dark .doc-report-header-text,
+html.dark .doc-report-header-text *,
+html.dark .doc-report-status-badge,
+html.dark .doc-report-status-badge *,
+html.dark .doc-report-body,
+html.dark .doc-report-body * {
+  color: #000000 !important;
+}
+
+html.dark .doc-report-box svg,
+html.dark .doc-report-box svg * {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+/* --- Light Mode (Font color: Black) --- */
+html.light .doc-report-box,
+html.light .doc-report-box *,
+html.light .doc-report-header,
+html.light .doc-report-header *,
+html.light .doc-report-header-text,
+html.light .doc-report-header-text *,
+html.light .doc-report-status-badge,
+html.light .doc-report-status-badge *,
+html.light .doc-report-body,
+html.light .doc-report-body * {
+  color: #0d1527 !important;
+}
+
+html.light .doc-report-box svg,
+html.light .doc-report-box svg * {
+  color: #0d1527 !important;
+  stroke: #0d1527 !important;
+}
+
+/* 
+  =========================================
+  REQ: BACK BUTTON & THEME SWITCHER BUTTONS 
+  - Change font/text color and icons to pure black (#000000)
+  - Style with a high-contrast white background so they are beautifully solid and legible 
+  =========================================
+*/
+#header-change-role-btn,
+#header-change-role-btn *,
+#theme-switcher-btn,
+#theme-switcher-btn * {
+  color: #000000 !important;
+}
+
+#header-change-role-btn svg,
+#header-change-role-btn svg *,
+#theme-switcher-btn svg,
+#theme-switcher-btn svg * {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+/* Ensure the background of these elements is a solid crisp white for perfect readability with black text */
+#header-change-role-btn,
+#theme-switcher-btn {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+
+#header-change-role-btn:hover,
+#theme-switcher-btn:hover {
+  background-color: #f1f5f9 !important;
+}
+
+
+/* 
+  =========================================
+  REQ: LIGHT-COLORED INTERFACE FOR DASHBOARD SUMMARIES
+  - درجة الثقة وصحة السيرة
+  - مسار تدقيق الشهادات والوثائق
+  - المطابقة وسوق العمل
+  =========================================
+*/
+.light-dashboard-card {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid #cbd5e1 !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Force all text inside these boxes to be black/dark for supreme readability */
+.light-dashboard-card .light-dashboard-card-title,
+.light-dashboard-card .light-dashboard-card-subtitle,
+.light-dashboard-card .light-dashboard-card-desc,
+.light-dashboard-card .light-dashboard-card-small,
+.light-dashboard-card text,
+.light-dashboard-card span,
+.light-dashboard-card p {
+  color: #000000 !important;
+}
+
+/* Handle nested status boxes in audit pathway to be beautifully pastel with clear readable text */
+.light-audit-subbox {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.light-audit-subbox.verified {
+  background-color: #d1fae5 !important;
+  border-color: #10b981 !important;
+}
+.light-audit-subbox.verified p {
+  color: #065f46 !important;
+}
+
+.light-audit-subbox.pending {
+  background-color: #dbeafe !important;
+  border-color: #3b82f6 !important;
+}
+.light-audit-subbox.pending p {
+  color: #1e40af !important;
+}
+
+.light-audit-subbox.check {
+  background-color: #ffe4e6 !important;
+  border-color: #f43f5e !important;
+}
+.light-audit-subbox.check p {
+  color: #9f1239 !important;
+}
+
+/* Progress bar bg inside the light cards */
+.light-dashboard-bar-bg {
+  background-color: #e2e8f0 !important;
+}
+
+/* Light badge style inside the cards */
+.light-dashboard-badge {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #000000 !important;
+}
+.light-dashboard-badge * {
+  color: #000000 !important;
+}
+
+
+/* 
+  ==============================================================
+  CRITICAL ACCESSIBILITY FIX: DARK BACKGROUND CONTRAST OVERRIDES
+  ==============================================================
+  Ensures any element with a dark background/accent color in both light and dark systems 
+  displays bright text, and any text inside them is strictly kept white (#ffffff) or 
+  light silver (#cbd5e1) for 100% contrast, ignoring any global html.light black overrides.
+*/
+
+/* 1. Containers and Cards with Dark Backgrounds */
+.bg-\[\#0a0d14\], .bg-\[\#0a0d14\] *,
+.bg-\[\#0a0c10\], .bg-\[\#0a0c10\] *,
+.bg-\[\#0c1017\], .bg-\[\#0c1017\] *,
+.bg-\[\#05070a\], .bg-\[\#05070a\] *,
+.bg-\[\#020306\], .bg-\[\#020306\] *,
+.bg-\[\#06080d\], .bg-\[\#06080d\] *,
+.bg-\[\#04060a\], .bg-\[\#04060a\] *,
+.bg-\[\#0a0d14\]\/60, .bg-\[\#0a0d14\]\/60 *,
+.bg-\[\#0a0d14\]\/70, .bg-\[\#0a0d14\]\/70 *,
+.bg-\[\#0a0d14\]\/40, .bg-\[\#0a0d14\]\/40 *,
+.bg-\[\#0a0c10\]\/95, .bg-\[\#0a0c10\]\/95 *,
+.bg-\[\#0a0c10\]\/60, .bg-\[\#0a0c10\]\/60 *,
+.bg-\[\#06080d\]\/60, .bg-\[\#06080d\]\/60 *,
+.bg-\[\#0a0c10\]\/30, .bg-\[\#0a0c10\]\/30 *,
+.bg-\[\#04060a\]\/60, .bg-\[\#04060a\]\/60 *,
+.bg-\[\#062016\], .bg-\[\#062016\] *,
+.bg-\[\#131c31\], .bg-\[\#131c31\] *,
+.bg-emerald-950, .bg-emerald-950 *,
+.bg-[#0a0c10], .bg-[#0a0c10] *,
+.bg-[#0a0d14], .bg-[#0a0d14] *,
+.bg-[#05070a], .bg-[#05070a] *,
+[id^="match-report-box-"], [id^="match-report-box-"] *,
+[id^="quick-apply-modal-"], [id^="quick-apply-modal-"] *,
+[id^="job-notifications-modal-"], [id^="job-notifications-modal-"] *,
+[id^="application-card-"] *,
+.text-slate-200, .text-slate-300 {
+  color: #ffffff !important;
+}
+
+/* Secondary silver-grey texts inside dark cards to retain visual hierarchy but stay 100% readable */
+.bg-\[\#0a0d14\] .text-slate-400,
+.bg-\[\#0a0c10\] .text-slate-400,
+.bg-\[\#0c1017\] .text-slate-400,
+.bg-\[\#05070a\] .text-slate-400,
+.bg-\[\#0a0d14\] .text-slate-500,
+.bg-\[\#0a0c10\] .text-slate-500,
+.bg-\[\#0c1017\] .text-slate-500,
+.bg-\[\#05070a\] .text-slate-500 {
+  color: #e2e8f0 !important;
+}
+
+/* Hard force specific text elements inside those exact dark elements to be light grey or white */
+.bg-\[\#0a0d14\] .text-slate-300,
+.bg-\[\#0a0c10\] .text-slate-300,
+.bg-\[\#0c1017\] .text-slate-300,
+.bg-\[\#05070a\] .text-slate-300,
+.bg-\[\#0a0d14\] p, .bg-\[\#0a0c10\] p, .bg-\[\#0c1017\] p, .bg-\[\#05070a\] p,
+.bg-\[\#0a0d14\] span, .bg-\[\#0a0c10\] span, .bg-\[\#0c1017\] span, .bg-\[\#05070a\] span,
+.bg-\[\#0a0d14\] label, .bg-\[\#0a0c10\] label, .bg-\[\#0c1017\] label, .bg-\[\#05070a\] label,
+.bg-\[\#0a0d14\] div, .bg-\[\#0a0c10\] div, .bg-\[\#0c1017\] div, .bg-\[\#05070a\] div {
+  color: #f1f5f9 !important;
+}
+
+/* 2. SVG Icons inside Dark Background Containers must be White/Bright */
+.bg-\[\#0a0d14\] svg, .bg-\[\#0a0d14\] svg *,
+.bg-\[\#0a0c10\] svg, .bg-\[\#0a0c10\] svg *,
+.bg-\[\#0c1017\] svg, .bg-\[\#0c1017\] svg *,
+.bg-\[\#05070a\] svg, .bg-\[\#05070a\] svg *,
+.bg-\[\#020306\] svg, .bg-\[\#020306\] svg *,
+.bg-\[\#06080d\] svg, .bg-\[\#06080d\] svg *,
+.bg-\[\#04060a\] svg, .bg-\[\#04060a\] svg *,
+.bg-\[\#062016\] svg, .bg-\[\#062016\] svg * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* 3. Option Tags and Dark/Light Background options */
+select option {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+}
+
+html.light select option {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+html.dark select option {
+  background-color: #0f172a !important;
+  color: #ffffff !important;
+}
+
+
+/* 
+  =========================================
+  BOTTOM NAVIGATION ACTIVE STATES & SVG FIX
+  =========================================
+*/
+#app-bottom-navigation button.text-\[\#15803d\] svg,
+#app-bottom-navigation button.text-\[\#15803d\] svg *,
+#app-bottom-navigation button.bg-emerald-50 svg,
+#app-bottom-navigation button.bg-emerald-50 svg *,
+html.light #app-bottom-navigation button.bg-emerald-50 svg,
+html.light #app-bottom-navigation button.bg-emerald-50 svg * {
+  color: #15803d !important;
+  stroke: #15803d !important;
+}
+
+#app-bottom-navigation button.text-\[\#15803d\] span,
+#app-bottom-navigation button.bg-emerald-50 span,
+html.light #app-bottom-navigation button.bg-emerald-50 span {
+  color: #15803d !important;
+  font-weight: 800 !important;
+}
+
+
+/* 
+  =========================================
+  DOCUMENT VERIFICATION ACCORDION CONTRAST
+  =========================================
+*/
+
+/* Forces the dropdown selection header to look dark & elegant with contrast */
+.doc-report-header {
+  background-color: #1e293b !important; /* Dark cohesive background */
+  border-bottom: 1px solid #334155 !important;
+}
+
+.doc-report-header:hover {
+  background-color: #0f172a !important;
+}
+
+/* Force light text color inside the report header option */
+.doc-report-header-text,
+.doc-report-header-text *,
+html.light .doc-report-header,
+html.light .doc-report-header *,
+html.light .doc-report-header-text,
+html.light .doc-report-header-text * {
+  color: #f1f5f9 !important; /* Elegant light-silver opposite to background color */
+}
+
+/* Style the Chevron & status indicator badge inside the report */
+.doc-report-chevron,
+html.light .doc-report-chevron {
+  color: #cbd5e1 !important;
+  stroke: #cbd5e1 !important;
+}
+
+/* Stylish status badge with high contrast text colors */
+.doc-report-status-badge,
+html.light .doc-report-status-badge {
+  background-color: #15803d !important; /* Deep Green */
+  color: #ffffff !important;
+}
+
+.doc-report-status-badge * {
+  color: #ffffff !important;
+}
+
+
+/* 
+  =========================================
+  CUSTOM PREMIUM GLOWING CYAN/SKY BLUE GRADIENTS
+  =========================================
+*/
+
+/* Glowing premium bright gradient cyan/sky blue card background */
+.glowing-cyan-gradient-card,
+html.dark .glowing-cyan-gradient-card,
+html.light .glowing-cyan-gradient-card {
+  background: linear-gradient(135deg, #0e7490 0%, #0284c7 50%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  border-color: #22d3ee !important;
+  box-shadow: 0 10px 25px -4px rgba(6, 182, 212, 0.35), 0 8px 10px -6px rgba(6, 182, 212, 0.3) !important;
+}
+
+.glowing-cyan-gradient-card *,
+html.dark .glowing-cyan-gradient-card *,
+html.light .glowing-cyan-gradient-card * {
+  color: #ffffff !important;
+}
+
+.glowing-cyan-gradient-card input,
+.glowing-cyan-gradient-card select,
+html.light .glowing-cyan-gradient-card input,
+html.light .glowing-cyan-gradient-card select,
+html.dark .glowing-cyan-gradient-card input,
+html.dark .glowing-cyan-gradient-card select {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+  color: #ffffff !important;
+}
+
+.glowing-cyan-gradient-card input::placeholder {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.glowing-cyan-gradient-card select option {
+  color: #000000 !important; /* Standout black text on white background inside popup */
+  background-color: #ffffff !important;
+}
+
+.glowing-cyan-gradient-card svg,
+.glowing-cyan-gradient-card svg *,
+html.light .glowing-cyan-gradient-card svg,
+html.light .glowing-cyan-gradient-card svg * {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Sophisticated options in category filters, when inactive/previously white bg */
+.option-cyan-gradient,
+html.light .option-cyan-gradient {
+  background: linear-gradient(135deg, #e0f2fe 0%, #ccfbf1 100%) !important;
+  color: #0369a1 !important;
+  border-color: #7dd3fc !important;
+}
+
+html.dark .option-cyan-gradient {
+  background: linear-gradient(135deg, #0d1e2d 0%, #132d43 100%) !important;
+  color: #38bdf8 !important;
+  border-color: #0284c7 !important;
+}
+
+/* Also ensure hover gets a glowing transition */
+.option-cyan-gradient:hover,
+html.light .option-cyan-gradient:hover {
+  background: linear-gradient(135deg, #bae6fd 0%, #99f6e4 100%) !important;
+}
+
+html.dark .option-cyan-gradient:hover {
+  background: linear-gradient(135deg, #132d43 0%, #1e4566 100%) !important;
+}
+
+
+/* 
+  =========================================
+  REQ: HAZAR.JOB LUXURY ANIMATED GRADIENT
+  =========================================
+*/
+@keyframes luxury-moving-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.bg-hazar-animated-luxury {
+  background: linear-gradient(-45deg, #0b1528, #102A43, #1d1b4c, #07192f, #22223b, #0b1528) !important;
+  background-size: 300% 300% !important;
+  animation: luxury-moving-gradient 12s ease infinite !important;
+  border: 1px solid rgba(212, 175, 55, 0.35) !important; /* Elegant thin gold outline */
+  box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.15), 0 1px 3px rgba(212, 175, 55, 0.1) !important;
+}
+
+
+
+
